@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-zinc-950 text-zinc-50 font-sans;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-zinc-950;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-800 rounded;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-zinc-700;
+  }
+}
+
+@layer components {
+  /* Premium button base styles */
+  .btn-premium {
+    @apply px-8 py-4 font-light text-sm tracking-widest transition-all duration-500 will-change-transform;
+  }
+
+  .btn-primary {
+    @apply btn-premium bg-zinc-50 text-zinc-950 hover:bg-zinc-200;
+  }
+
+  .btn-outline {
+    @apply btn-premium border border-zinc-50 text-zinc-50 hover:bg-zinc-50 hover:text-zinc-950;
+  }
+
+  /* Image loading animation */
+  .image-load {
+    animation: imageLoad 0.6s ease-out;
+  }
+
+  @keyframes imageLoad {
+    from {
+      opacity: 0;
+      scale: 0.98;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+
+  /* Section transition */
+  .section-enter {
+    animation: sectionEnter 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes sectionEnter {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Performance optimization */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  @apply will-change-transform;
+}
